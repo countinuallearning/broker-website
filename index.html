@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ታማኝ የቤትና መኪና ድለላ | Trusted Property & Car Broker</title>
+    <style>
+        /* መሰረታዊ ዲዛይን እና ቀለሞች */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: #f4f6f9;
+            color: #333;
+            line-height: 1.6;
+        }
+        /* የላይኛው ማውጫ (Navbar) */
+        header {
+            background-color: #1e3a8a;
+            color: white;
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            flex-wrap: wrap;
+        }
+        header h1 {
+            font-size: 22px;
+        }
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        nav a:hover {
+            color: #fbbf24;
+        }
+        /* የቋንቋ መቀየሪያ በተን */
+        .lang-btn {
+            background-color: #fbbf24;
+            color: #111;
+            border: none;
+            padding: 6px 14px;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        .lang-btn:hover {
+            background-color: #f59e0b;
+        }
+
+        /* ዋና የመግቢያ ክፍል (Hero Section) */
+        .hero {
+            background: linear-gradient(rgba(30, 58, 138, 0.8), rgba(30, 58, 138, 0.8)), url('https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 80px 20px;
+        }
+        .hero h2 {
+            font-size: 36px;
+            margin-bottom: 15px;
+        }
+        .hero p {
+            font-size: 18px;
+            margin-bottom: 25px;
+        }
+        .btn {
+            background-color: #f59e0b;
+            color: #111;
+            padding: 12px 25px;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 5px;
+            display: inline-block;
+        }
+        .btn:hover {
+            background-color: #d97706;
+        }
+
+        /* የቤቶች እና መኪኖች ዝርዝር (Listings) */
+        .container {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+        .section-title {
+            text-align: center;
+            font-size: 28px;
+            margin-bottom: 30px;
+            color: #1e3a8a;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+        .card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(180, 135, 135, 0.1);
+            transition: transform 0.2s;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        .card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        .card-body {
+            padding: 20px;
+        }
+        .badge {
+            background-color: #1045b9;
+            color: white;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        .badge.rent {
+            background-color: #3bc1f6;
+        }
+        .card h3 {
+            margin: 10px 0;
+            font-size: 20px;
+        }
+        .price {
+            color: #067ad9;
+            font-size: 19px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        .details {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 15px;
+        }
+        .contact-btn {
+            display: block;
+            text-align: center;
+            background-color: #1e3a8a;
+            color: white;
+            padding: 10px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+        .contact-btn:hover {
+            background-color: #172554;
+        }
+
+        /* ስለ እኛ እና መገኛ (About & Contact) */
+        .info-section {
+            background: white;
+            padding: 40px 20px;
+            margin-top: 40px;
+            text-align: center;
+        }
+        .contact-box {
+            margin-top: 20px;
+            font-size: 18px;
+        }
+        .contact-box a {
+            color: #1e3a8a;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        /* ግርጌ (Footer) */
+        footer {
+            background-color: #111827;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- የላይኛው ማውጫ -->
+    <header>
+        <h1 data-am="ኤቢ የቤትና መኪና ድለላ" data-en="AB Property & Car Broker">ኤቢ ቤትና መኪና ድለላ</h1>
+        <nav>
+            <a href="#home" data-am="ዋና ገጽ" data-en="Home">ዋና ገጽ</a>
+            <a href="#listings" data-am="የሚሸጡና የሚከራዩ" data-en="Listings">የሚሸጡና የሚከራዩ</a>
+            <a href="#contact" data-am="ያግኙን" data-en="Contact">ያግኙን</a>
+            <button id="langToggle" class="lang-btn" onclick="toggleLanguage()">English</button>
+        </nav>
+    </header>
+
+    <!-- ዋና መግቢያ -->
+    <section class="hero" id="home">
+        <h2 data-am="ህልምዎን ቤት ወይም መኪና በቀላሉ ያግኙ!" data-en="Find Your Dream Home or Car Easily!">የህልምዎን ቤት ወይም መኪና በቀላሉ ያግኙ!</h2>
+        <p data-am="በአዲስ አበባ በተመጣጣኝ ዋጋ ታማኝ የሽያጭ እና የኪራይ አገልግሎት እንሰጣለን።" data-en="Trusted sales and rental brokerage services in Addis Ababa at fair prices.">በአዲስ አበባ በተመጣጣኝ ዋጋ ታማኝ የሽያጭ እና የኪራይ አገልግሎት እንሰጣለን።</p>
+        <a href="#listings" class="btn" data-am="ዝርዝሮችን ይመልከቱ" data-en="View Listings">ዝርዝሮችን ይመልከቱ</a>
+    </section>
+
+    <!-- የቤቶችና መኪኖች ዝርዝር -->
+    <div class="container" id="listings">
+        <h2 class="section-title" data-am="ለሽያጭ እና ለኪራይ የቀረቡ" data-en="Available for Sale & Rent">ለሽያጭ እና ለኪራይ የቀረቡ</h2>
+        <div class="grid">
+
+            <!-- ንብረት 1 -->
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=600&q=80" alt="House">
+                <div class="card-body">
+                    <span class="badge" data-am="ለሽያጭ" data-en="For Sale">ለሽያጭ</span>
+                    <h3 data-am="ዘመናዊ ቪላ ቤት - ቦሌ" data-en="Modern Villa House - Bole">ዘመናዊ ቪላ ቤት - ቦሌ</h3>
+                    <p class="price" data-am="25,000,000 ብር" data-en="25,000,000 ETB">25,000,000 ብር</p>
+                    <p class="details" data-am="ቦታ፡ ቦሌ ቡልቡላ | ስፋት፡ 250 ካሬ | 4 መኝታ ክፍሎች" data-en="Location: Bole Bulbula | Area: 250 sqm | 4 Bedrooms">ቦታ፡ ቦሌ ቡልቡላ | ስፋት፡ 250 ካሬ | 4 መኝታ ክፍሎች</p>
+                    <a href="tel:+251911000000" class="contact-btn" data-am="ለመጠየቅ ይደውሉ" data-en="Call to Inquire">ለመጠየቅ ይደውሉ</a>
+                </div>
+            </div>
+
+            <!-- ንብረት 2 -->
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=600&q=80" alt="Apartment">
+                <div class="card-body">
+                    <span class="badge rent" data-am="ለኪራይ" data-en="For Rent">ለኪራይ</span>
+                    <h3 data-am="ባለ 3 መኝታ አፓርታማ - ሲኤምሲ" data-en="3 Bedroom Apartment - CMC">ባለ 3 መኝታ አፓርታማ - ሲኤምሲ</h3>
+                    <p class="price" data-am="45,000 ብር / በወር" data-en="45,000 ETB / Month">45,000 ብር / በወር</p>
+                    <p class="details" data-am="ቦታ፡ ሲኤምሲ ሚካኤል | 3ኛ ፎቅ | ሊፍት እና ጀነሬተር ያለው" data-en="Location: CMC Michael | 3rd Floor | Elevator & Generator">ቦታ፡ ሲኤምሲ ሚካኤል | 3ኛ ፎቅ | ሊፍት እና ጀነሬተር ያለው</p>
+                    <a href="https://t.me/yourusername" target="_blank" class="contact-btn" data-am="በቴሌግራም ያውሩን" data-en="Chat on Telegram">በቴሌግራም ያውሩን</a>
+                </div>
+            </div>            <div class="card">
+                <img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=600&q=80" alt="Apartment">
+                <div class="card-body">
+                    <span class="badge rent" data-am="ለኪራይ" data-en="For Rent">ለኪራይ</span>
+                    <h3 data-am="ባለ 3 መኝታ አፓርታማ - ሲኤምሲ" data-en="3 Bedroom Apartment - CMC">ባለ 1 መኝታ አፓርታማ - ሲኤምሲ</h3>
+                    <p class="price" data-am="45,000 ብር / በወር" data-en="45,000 ETB / Month">45,000 ብር / በወር</p>
+                    <p class="details" data-am="ቦታ፡ ሲኤምሲ ሚካኤል | 3ኛ ፎቅ | ሊፍት እና ጀነሬተር ያለው" data-en="Location: CMC Michael | 3rd Floor | Elevator & Generator">ቦታ፡ ሲኤምሲ ሚካኤል | 3ኛ ፎቅ | ሊፍት እና ጀነሬተር ያለው</p>
+                    <a href="https://t.me/yourusername" target="_blank" class="contact-btn" data-am="በቴሌግራም ያውሩን" data-en="Chat on Telegram">በቴሌግራም ያውሩን</a>
+                </div>
+            </div>
+
+            <!-- ንብረት 4 -->
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=600&q=80" alt="Car">
+                <div class="card-body">
+                    <span class="badge" data-am="ለሽያጭ" data-en="For Sale">ለሽያጭ</span>
+                    <h3 data-am="ቶዮታ ያሪስ (Toyota Yaris) 2020" data-en="Toyota Yaris 2020">ቶዮታ ያሪስ (Toyota Yaris) 2020</h3>
+                    <p class="price" data-am="3,200,000 ብር" data-en="3,200,000 ETB">3,200,000 ብር</p>
+                    <p class="details" data-am="አውቶማቲክ | ቤንዚን | ንጹህ የቤት መኪና | ኮድ 2" data-en="Automatic | Petrol | Clean Private Car | Code 2">አውቶማቲክ | ቤንዚን | ንጹህ የቤት መኪና | ኮድ 2</p>
+                    <a href="tel:+251911000000" class="contact-btn" data-am="በቴሌግራም ያውሩን" data-en="Chat on Telegram">በቴሌግራም ያውሩን</a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ስለ እኛ እና መገኛ -->
+    <section class="info-section" id="contact">
+        <h2 class="section-title" data-am="ያግኙን" data-en="Contact Us">ያግኙን</h2>
+        <p data-am="ቤት ወይም መኪና መግዛት፣ መሸጥ ወይም ማከራየት ይፈልጋሉ? አሁኑኑ ይደውሉልን።" data-en="Looking to buy, sell, or rent a house or car? Call us today.">ቤት ወይም መኪና መግዛት፣ መሸጥ ወይም ማከራየት ይፈልጋሉ? አሁኑኑ ይደውሉልን።</p>
+        <div class="contact-box">
+            <p><span data-am="📞 ስልክ፡ " data-en="📞 Phone: ">📞 ስልክ፡ </span><a href="tel:+251925195433">+251 925195433</a></p>
+            <p><span data-am="✈️ ቴሌግራም፡ " data-en="✈️ Telegram: ">✈️ ቴሌግራም፡ </span><a href="https://t.me/QA_Boost" target="_blank">https://t.me/QA_Boost</a></p>
+            <p data-am="📍 አድራሻ፡ ቦሌ መድኃኔዓለም፣ አዲስ አበባ" data-en="📍 Address: Bole Medhanialem, Addis Ababa">📍 አድራሻ፡ ቦሌ መድኃኔዓለም፣ አዲስ አበባ</p>
+        </div>
+    </section>
+
+    <!-- ግርጌ -->
+    <footer>
+        <p data-am="&copy; 2019 ዓ.ም ኤቢ የቤትና መኪና ድለላ - መብቱ በህግ የተጠበቀ ነው።" data-en="&copy; 2026 AB Property & Car Broker - All Rights Reserved.">&copy; 2019 ዓ.ም ኤቢ የቤትና መኪና ድለላ - መብቱ በህግ የተጠበቀ ነው።</p>
+    </footer>
+
+    <!-- ቋንቋ መቀየሪያ ኮድ (JavaScript) -->
+    <script>
+        let currentLang = 'am';
+
+        function toggleLanguage() {
+            currentLang = (currentLang === 'am') ? 'en' : 'am';
+            
+            // የበተኑን ጽሑፍ መቀየር
+            const btn = document.getElementById('langToggle');
+            btn.textContent = (currentLang === 'am') ? 'English' : 'አማርኛ';
+
+            // ሁሉንም ጽሑፎች በተመረጠው ቋንቋ መቀየር
+            const elements = document.querySelectorAll('[data-am]');
+            elements.forEach(el => {
+                el.textContent = el.getAttribute('data-' + currentLang);
+            });
+        }
+    </script>
+
+</body>
+</html>
