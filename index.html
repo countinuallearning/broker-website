@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ታማኝ የቤትና መኪና ድለላ | Trusted Property & Car Broker</title>
     <style>
-        /* መሰረታዊ ዲዛይን እና ቀለሞች */
         * {
             margin: 0;
             padding: 0;
@@ -36,7 +35,8 @@
         nav {
             display: flex;
             align-items: center;
-            gap: 20px;
+            gap: 15px;
+            flex-wrap: wrap;
         }
         nav a {
             color: white;
@@ -46,8 +46,7 @@
         nav a:hover {
             color: #fbbf24;
         }
-        /* የቋንቋ መቀየሪያ በተን */
-        .lang-btn {
+        .lang-btn, .login-nav-btn {
             background-color: #fbbf24;
             color: #111;
             border: none;
@@ -57,8 +56,12 @@
             cursor: pointer;
             font-size: 14px;
         }
-        .lang-btn:hover {
-            background-color: #f59e0b;
+        .login-nav-btn {
+            background-color: #10b981;
+            color: white;
+        }
+        .login-nav-btn:hover {
+            background-color: #059669;
         }
 
         /* ዋና የመግቢያ ክፍል (Hero Section) */
@@ -86,9 +89,39 @@
             font-weight: bold;
             border-radius: 5px;
             display: inline-block;
+            border: none;
+            cursor: pointer;
         }
-        .btn:hover {
-            background-color: #d97706;
+
+        /* የደላላው መቆጣጠሪያ (Admin Dashboard - ሲገባ ብቻ የሚታይ) */
+        #adminPanel {
+            display: none;
+            max-width: 700px;
+            margin: 30px auto;
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+            border-top: 5px solid #10b981;
+        }
+        #adminPanel h3 {
+            color: #1e3a8a;
+            margin-bottom: 15px;
+        }
+        .form-group {
+            margin-bottom: 12px;
+        }
+        .form-group label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 5px;
+            font-size: 14px;
+        }
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
         }
 
         /* የቤቶች እና መኪኖች ዝርዝር (Listings) */
@@ -112,7 +145,7 @@
             background: white;
             border-radius: 8px;
             overflow: hidden;
-            box-shadow: 0 4px 10px rgba(180, 135, 135, 0.1);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
             transition: transform 0.2s;
         }
         .card:hover {
@@ -127,7 +160,7 @@
             padding: 20px;
         }
         .badge {
-            background-color: #1045b9;
+            background-color: #10b981;
             color: white;
             padding: 4px 10px;
             border-radius: 4px;
@@ -135,14 +168,14 @@
             font-weight: bold;
         }
         .badge.rent {
-            background-color: #3bc1f6;
+            background-color: #3b82f6;
         }
         .card h3 {
             margin: 10px 0;
             font-size: 20px;
         }
         .price {
-            color: #067ad9;
+            color: #d97706;
             font-size: 19px;
             font-weight: bold;
             margin-bottom: 10px;
@@ -162,11 +195,44 @@
             border-radius: 5px;
             font-weight: bold;
         }
-        .contact-btn:hover {
-            background-color: #172554;
+
+        /* Login Popup Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 200;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.6);
+            justify-content: center;
+            align-items: center;
+        }
+        .modal-content {
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            width: 90%;
+            max-width: 400px;
+            position: relative;
+        }
+        .close-btn {
+            position: absolute;
+            right: 15px;
+            top: 10px;
+            font-size: 24px;
+            cursor: pointer;
+            color: #666;
+        }
+        .error-msg {
+            color: red;
+            font-size: 13px;
+            margin-bottom: 10px;
+            display: none;
         }
 
-        /* ስለ እኛ እና መገኛ (About & Contact) */
+        /* ስለ እኛ እና መገኛ */
         .info-section {
             background: white;
             padding: 40px 20px;
@@ -182,8 +248,6 @@
             font-weight: bold;
             text-decoration: none;
         }
-
-        /* ግርጌ (Footer) */
         footer {
             background-color: #111827;
             color: white;
@@ -197,14 +261,33 @@
 
     <!-- የላይኛው ማውጫ -->
     <header>
-        <h1 data-am="ኤቢ የቤትና መኪና ድለላ" data-en="AB Property & Car Broker">ኤቢ ቤትና መኪና ድለላ</h1>
+        <h1 data-am="አቤል የቤትና መኪና ድለላ" data-en="Abel Property & Car Broker">ኤቢ የቤትና መኪና ድለላ</h1>
         <nav>
             <a href="#home" data-am="ዋና ገጽ" data-en="Home">ዋና ገጽ</a>
             <a href="#listings" data-am="የሚሸጡና የሚከራዩ" data-en="Listings">የሚሸጡና የሚከራዩ</a>
             <a href="#contact" data-am="ያግኙን" data-en="Contact">ያግኙን</a>
+            <button id="loginOpenBtn" class="login-nav-btn" onclick="openLoginModal()" data-am="ግባ (Login)" data-en="Login">ግባ (Login)</button>
             <button id="langToggle" class="lang-btn" onclick="toggleLanguage()">English</button>
         </nav>
     </header>
+
+    <!-- Login መግቢያ ሳጥን (Popup) -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeLoginModal()">&times;</span>
+            <h2 style="color: #1e3a8a; margin-bottom: 15px;" data-am="የደላላ መግቢያ (Admin Login)" data-en="Admin Login">የደላላ መግቢያ (Admin Login)</h2>
+            <p id="loginError" class="error-msg" data-am="የተሳሳተ ስም ወይም የይለፍ ቃል!" data-en="Invalid username or password!">የተሳሳተ ስም ወይም የይለፍ ቃል!</p>
+            <div class="form-group">
+                <label data-am="የተጠቃሚ ስም (Username)" data-en="Username">የተጠቃሚ ስም (Username)</label>
+                <input type="text" id="usernameInput" placeholder="admin">
+            </div>
+            <div class="form-group">
+                <label data-am="የይለፍ ቃል (Password)" data-en="Password">የይለፍ ቃል (Password)</label>
+                <input type="password" id="passwordInput" placeholder="1234">
+            </div>
+            <button class="btn" style="width: 100%; background-color: #1e3a8a; color: white;" onclick="handleLogin()" data-am="ግባ" data-en="Sign In">ግባ</button>
+        </div>
+    </div>
 
     <!-- ዋና መግቢያ -->
     <section class="hero" id="home">
@@ -213,10 +296,42 @@
         <a href="#listings" class="btn" data-am="ዝርዝሮችን ይመልከቱ" data-en="View Listings">ዝርዝሮችን ይመልከቱ</a>
     </section>
 
+    <!-- የደላላው አዲስ ንብረት መጨመሪያ (Admin Panel - ከ Login በኋላ የሚከፈት) -->
+    <div id="adminPanel">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+            <h3 data-am="+ አዲስ ቤት ወይም መኪና መለጠፊያ" data-en="+ Add New Property or Car">+ አዲስ ቤት ወይም መኪና መለጠፊያ</h3>
+            <button onclick="logoutAdmin()" style="background: #ef4444; color: white; border: none; padding: 5px 10px; border-radius: 4px; cursor: pointer;">ውጣ (Logout)</button>
+        </div>
+        <div class="form-group">
+            <label>ዓይነት (Type)</label>
+            <select id="propType">
+                <option value="sale">ለሽያጭ (For Sale)</option>
+                <option value="rent">ለኪራይ (For Rent)</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>ርዕስ (Title - ለምሳሌ፡ ባለ 2 መኝታ አፓርታማ - አያት)</label>
+            <input type="text" id="propTitle" placeholder="ባለ 2 መኝታ አፓርታማ - አያት">
+        </div>
+        <div class="form-group">
+            <label>ዋጋ (Price - ለምሳሌ፡ 12,000,000 ብር)</label>
+            <input type="text" id="propPrice" placeholder="12,000,000 ብር">
+        </div>
+        <div class="form-group">
+            <label>ዝርዝር መግለጫ (Details)</label>
+            <input type="text" id="propDetails" placeholder="ቦታ፡ አያት | 120 ካሬ | 2ኛ ፎቅ">
+        </div>
+        <div class="form-group">
+            <label>የፎቶ ሊንክ (Image URL - ባዶ ከተዉት ዝግጁ ፎቶ ይጠቀማል)</label>
+            <input type="text" id="propImage" placeholder="https://...">
+        </div>
+        <button class="btn" style="background-color: #10b981; color: white; width: 100%;" onclick="addNewProperty()">ዌብሳይቱ ላይ ለጥፍ (Publish)</button>
+    </div>
+
     <!-- የቤቶችና መኪኖች ዝርዝር -->
     <div class="container" id="listings">
         <h2 class="section-title" data-am="ለሽያጭ እና ለኪራይ የቀረቡ" data-en="Available for Sale & Rent">ለሽያጭ እና ለኪራይ የቀረቡ</h2>
-        <div class="grid">
+        <div class="grid" id="listingsGrid">
 
             <!-- ንብረት 1 -->
             <div class="card">
@@ -226,7 +341,7 @@
                     <h3 data-am="ዘመናዊ ቪላ ቤት - ቦሌ" data-en="Modern Villa House - Bole">ዘመናዊ ቪላ ቤት - ቦሌ</h3>
                     <p class="price" data-am="25,000,000 ብር" data-en="25,000,000 ETB">25,000,000 ብር</p>
                     <p class="details" data-am="ቦታ፡ ቦሌ ቡልቡላ | ስፋት፡ 250 ካሬ | 4 መኝታ ክፍሎች" data-en="Location: Bole Bulbula | Area: 250 sqm | 4 Bedrooms">ቦታ፡ ቦሌ ቡልቡላ | ስፋት፡ 250 ካሬ | 4 መኝታ ክፍሎች</p>
-                    <a href="0925195433" class="contact-btn" data-am="ለመጠየቅ ይደውሉ" data-en="Call to Inquire">ለመጠየቅ ይደውሉ</a>
+                    <a href="tel:+251911000000" class="contact-btn" data-am="ለመጠየቅ ይደውሉ" data-en="Call to Inquire">ለመጠየቅ ይደውሉ</a>
                 </div>
             </div>
 
@@ -238,22 +353,11 @@
                     <h3 data-am="ባለ 3 መኝታ አፓርታማ - ሲኤምሲ" data-en="3 Bedroom Apartment - CMC">ባለ 3 መኝታ አፓርታማ - ሲኤምሲ</h3>
                     <p class="price" data-am="45,000 ብር / በወር" data-en="45,000 ETB / Month">45,000 ብር / በወር</p>
                     <p class="details" data-am="ቦታ፡ ሲኤምሲ ሚካኤል | 3ኛ ፎቅ | ሊፍት እና ጀነሬተር ያለው" data-en="Location: CMC Michael | 3rd Floor | Elevator & Generator">ቦታ፡ ሲኤምሲ ሚካኤል | 3ኛ ፎቅ | ሊፍት እና ጀነሬተር ያለው</p>
-                    <a href="https://t.me/QA_Boost" target="_blank" class="contact-btn" data-am="በቴሌግራም ያውሩን" data-en="Chat on Telegram">በቴሌግራም ያውሩን</a>
-                </div>
-            </div> 
-            <!-- ንብረት 3 -->
-            <div class="card">
-                <img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=600&q=80" alt="Apartment">
-                <div class="card-body">
-                    <span class="badge rent" data-am="ለኪራይ" data-en="For Rent">ለኪራይ</span>
-                    <h3 data-am="ባለ 3 መኝታ አፓርታማ - ሲኤምሲ" data-en="3 Bedroom Apartment - CMC">ባለ 1 መኝታ አፓርታማ - ሲኤምሲ</h3>
-                    <p class="price" data-am="45,000 ብር / በወር" data-en="45,000 ETB / Month">45,000 ብር / በወር</p>
-                    <p class="details" data-am="ቦታ፡ ሲኤምሲ ሚካኤል | 3ኛ ፎቅ | ሊፍት እና ጀነሬተር ያለው" data-en="Location: CMC Michael | 3rd Floor | Elevator & Generator">ቦታ፡ ሲኤምሲ ሚካኤል | 3ኛ ፎቅ | ሊፍት እና ጀነሬተር ያለው</p>
                     <a href="https://t.me/yourusername" target="_blank" class="contact-btn" data-am="በቴሌግራም ያውሩን" data-en="Chat on Telegram">በቴሌግራም ያውሩን</a>
                 </div>
             </div>
 
-            <!-- ንብረት 4 -->
+            <!-- ንብረት 3 -->
             <div class="card">
                 <img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=600&q=80" alt="Car">
                 <div class="card-body">
@@ -261,7 +365,7 @@
                     <h3 data-am="ቶዮታ ያሪስ (Toyota Yaris) 2020" data-en="Toyota Yaris 2020">ቶዮታ ያሪስ (Toyota Yaris) 2020</h3>
                     <p class="price" data-am="3,200,000 ብር" data-en="3,200,000 ETB">3,200,000 ብር</p>
                     <p class="details" data-am="አውቶማቲክ | ቤንዚን | ንጹህ የቤት መኪና | ኮድ 2" data-en="Automatic | Petrol | Clean Private Car | Code 2">አውቶማቲክ | ቤንዚን | ንጹህ የቤት መኪና | ኮድ 2</p>
-                    <a href="tel:+251911000000" class="contact-btn" data-am="በቴሌግራም ያውሩን" data-en="Chat on Telegram">በቴሌግራም ያውሩን</a>
+                    <a href="tel:+251911000000" class="contact-btn" data-am="ለመጠየቅ ይደውሉ" data-en="Call to Inquire">ለመጠየቅ ይደውሉ</a>
                 </div>
             </div>
 
@@ -274,32 +378,98 @@
         <p data-am="ቤት ወይም መኪና መግዛት፣ መሸጥ ወይም ማከራየት ይፈልጋሉ? አሁኑኑ ይደውሉልን።" data-en="Looking to buy, sell, or rent a house or car? Call us today.">ቤት ወይም መኪና መግዛት፣ መሸጥ ወይም ማከራየት ይፈልጋሉ? አሁኑኑ ይደውሉልን።</p>
         <div class="contact-box">
             <p><span data-am="📞 ስልክ፡ " data-en="📞 Phone: ">📞 ስልክ፡ </span><a href="tel:+251925195433">+251925195433</a></p>
-            <p><span data-am="✈️ ቴሌግራም፡ " data-en="✈️ Telegram: ">✈️ ቴሌግራም፡ </span><a href="https://t.me/QA_Boost" target="_blank">https://t.me/QA_Boost</a></p>
+            <p><span data-am="✈️ ቴሌግራም፡ " data-en="✈️ Telegram: ">✈️ ቴሌግራም፡ </span><a href="https://t.me/QA_Boost" target="_blank">@QA_Boost</a></p>
             <p data-am="📍 አድራሻ፡ ቦሌ መድኃኔዓለም፣ አዲስ አበባ" data-en="📍 Address: Bole Medhanialem, Addis Ababa">📍 አድራሻ፡ ቦሌ መድኃኔዓለም፣ አዲስ አበባ</p>
         </div>
     </section>
 
-    <!-- ግርጌ -->
     <footer>
-        <p data-am="&copy; 2019 ዓ.ም ኤቢ የቤትና መኪና ድለላ - መብቱ በህግ የተጠበቀ ነው።" data-en="&copy; 2026 AB Property & Car Broker - All Rights Reserved.">&copy; 2019 ዓ.ም ኤቢ የቤትና መኪና ድለላ - መብቱ በህግ የተጠበቀ ነው።</p>
+        <p data-am="&copy; 2018 ዓ.ም ኤቢ የቤትና መኪና ድለላ - መብቱ በህግ የተጠበቀ ነው።" data-en="&copy; 2026 AB Property & Car Broker - All Rights Reserved.">&copy; 2019 ዓ.ም ኤቢ የቤትና መኪና ድለላ - መብቱ በህግ የተጠበቀ ነው።</p>
     </footer>
 
-    <!-- ቋንቋ መቀየሪያ ኮድ (JavaScript) -->
     <script>
         let currentLang = 'am';
 
+        // ቋንቋ መቀየሪያ
         function toggleLanguage() {
             currentLang = (currentLang === 'am') ? 'en' : 'am';
-            
-            // የበተኑን ጽሑፍ መቀየር
             const btn = document.getElementById('langToggle');
             btn.textContent = (currentLang === 'am') ? 'English' : 'አማርኛ';
 
-            // ሁሉንም ጽሑፎች በተመረጠው ቋንቋ መቀየር
             const elements = document.querySelectorAll('[data-am]');
             elements.forEach(el => {
                 el.textContent = el.getAttribute('data-' + currentLang);
             });
+        }
+
+        // Login Modal መክፈቻና መዝጊያ
+        function openLoginModal() {
+            document.getElementById('loginModal').style.display = 'flex';
+        }
+        function closeLoginModal() {
+            document.getElementById('loginModal').style.display = 'none';
+            document.getElementById('loginError').style.display = 'none';
+        }
+
+        // የመግቢያ ማረጋገጫ (Username: admin, Password: 1234)
+        function handleLogin() {
+            const user = document.getElementById('usernameInput').value;
+            const pass = document.getElementById('passwordInput').value;
+
+            if (user === 'admin' && pass === '1234') {
+                closeLoginModal();
+                document.getElementById('adminPanel').style.display = 'block';
+                document.getElementById('loginOpenBtn').style.display = 'none';
+            } else {
+                document.getElementById('loginError').style.display = 'block';
+            }
+        }
+
+        function logoutAdmin() {
+            document.getElementById('adminPanel').style.display = 'none';
+            document.getElementById('loginOpenBtn').style.display = 'inline-block';
+        }
+
+        // አዲስ ቤት ወይም መኪና ገጹ ላይ መጨመሪያ
+        function addNewProperty() {
+            const type = document.getElementById('propType').value;
+            const title = document.getElementById('propTitle').value;
+            const price = document.getElementById('propPrice').value;
+            const details = document.getElementById('propDetails').value;
+            let image = document.getElementById('propImage').value;
+
+            if (!title || !price) {
+                alert('እባክዎ ቢያንስ ርዕስ እና ዋጋ ያስገቡ!');
+                return;
+            }
+
+            if (!image) {
+                image = 'https://images.unsplash.com/photo-1568605114967-8130f3a36994?auto=format&fit=crop&w=600&q=80';
+            }
+
+            const badgeClass = (type === 'rent') ? 'badge rent' : 'badge';
+            const badgeText = (type === 'rent') ? 'ለኪራይ' : 'ለሽያጭ';
+
+            const cardHTML = `
+                <div class="card">
+                    <img src="${image}" alt="Property">
+                    <div class="card-body">
+                        <span class="${badgeClass}">${badgeText}</span>
+                        <h3>${title}</h3>
+                        <p class="price">${price}</p>
+                        <p class="details">${details}</p>
+                        <a href="tel:+251911000000" class="contact-btn">ለመጠየቅ ይደውሉ</a>
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('listingsGrid').insertAdjacentHTML('afterbegin', cardHTML);
+
+            // ሳጥኖቹን ማጽዳት
+            document.getElementById('propTitle').value = '';
+            document.getElementById('propPrice').value = '';
+            document.getElementById('propDetails').value = '';
+            document.getElementById('propImage').value = '';
         }
     </script>
 
